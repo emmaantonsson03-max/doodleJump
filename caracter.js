@@ -51,7 +51,14 @@ export default class Character {
         this.x < platform.x + platform.w
       ) {
         this.y = platform.y - this.height;
-        this.velocityY = -10;
+
+        //add if statment here.
+        if (platform.type === "breaking") {
+          platform.Broken = true;
+          this.velocityY = -12; //maybe-13?
+        } else {
+          this.velocityY = -10;
+        }
       }
     }
   }

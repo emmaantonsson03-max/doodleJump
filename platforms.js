@@ -40,7 +40,7 @@ export default class Platforms {
     this.setup();
   }
 
-  //this is the code that makes the moving platforms move and bounce back when they reach the edge.
+  //this is the tells the platforms how to update and what to do when updated.
   UpdatePlatform(platform) {
     if (platform.type === "moving") {
       platform.x += platform.speed;
@@ -48,6 +48,9 @@ export default class Platforms {
       if (platform.x < 0 || platform.x > width - platform.w) {
         platform.speed *= -1;
       }
+    }
+    if (platform.Broken) {
+      platform.y += 8;
     }
   }
 
