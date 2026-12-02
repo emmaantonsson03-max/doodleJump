@@ -56,7 +56,46 @@ export default class Platforms {
 
   //this draws the platforms with given dimentions.
   DrawPlatform(platform) {
-    rect(platform.x, platform.y, platform.w, platform.h);
+    //rect(platform.x, platform.y, platform.w, platform.h);
+    push();
+    noStroke();
+
+    let x = platform.x;
+    let y = platform.y;
+    let w = platform.w;
+    let h = platform.h;
+
+    // broken platforms shake while they fall
+    if (platform.broken) {
+      x += random(-2, 2);
+    }
+
+    if (platform.type === "normal") {
+      // dirt with a grass top
+      fill(150, 100, 60);
+      rect(x, y, w, h, 4);
+      fill(90, 180, 70);
+      rect(x, y, w, 5, 4, 4, 0, 0);
+    } else if (platform.type === "moving") {
+      // blue with arrows at both ends
+      fill(70, 130, 220);
+      rect(x, y, w, h, 4);
+      fill(255);
+      triangle(x + 8, y + h / 2, x + 15, y + 3, x + 15, y + h - 3);
+      triangle(x + w - 8, y + h / 2, x + w - 15, y + 3, x + w - 15, y + h - 3);
+    } else if (platform.type === "breaking") {
+      // sandy and cracked
+      fill(200, 160, 110);
+      rect(x, y, w, h, 2);
+      stroke(120, 80, 40);
+      strokeWeight(1.5);
+      line(x + 25, y, x + 30, y + h / 2);
+      line(x + 30, y + h / 2, x + 26, y + h);
+      line(x + 55, y, x + 50, y + h / 2);
+      line(x + 50, y + h / 2, x + 54, y + h);
+    }
+
+    pop();
   }
 
   //filters out and removed platforms with to low Y value.

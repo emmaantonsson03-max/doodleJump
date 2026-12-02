@@ -9,6 +9,8 @@ export default class Character {
     this.speed = 15;
     this.velocityY = -10;
     this.gravity = 0.4;
+    // 1 = looking right, -1 = looking left
+    this.facing = 1;
   }
 
   moveCharacter() {
@@ -19,11 +21,13 @@ export default class Character {
     // Move left
     if (keyIsDown(LEFT_ARROW)) {
       this.x = this.x - this.speed;
+      this.facing = -1;
     }
 
     // Move right
     if (keyIsDown(RIGHT_ARROW)) {
       this.x = this.x + this.speed;
+      this.facing = 1;
     }
 
     // Stay inside canvas
@@ -31,19 +35,53 @@ export default class Character {
   }
 
   drawCharacter() {
+    push(); // keeps these colors from affecting anything drawn afterwards
+    noStroke();
+
+    let f = this.facing;
+    let cx = this.x + this.width / 2;
+
+    // legs
+    fill(70, 130, 40);
+    rect(this.x + 6, this.y + 25, 7, 5, 2);
+    rect(this.x + 17, this.y + 25, 7, 5, 2);
+
+    // body
+    fill(130, 200, 60);
+    rect(this.x, this.y, this.width, 27, 10);
+
+    // lighter belly
+    fill(165, 225, 100);
+    ellipse(cx, this.y + 20, 18, 9);
+
+    // eyes
+    fill(255);
+    ellipse(cx - 6 + f * 2, this.y + 9, 10, 11);
+    ellipse(cx + 6 + f * 2, this.y + 9, 10, 11);
+
+    // pupils, shifted in the direction it is looking
     fill(0);
-    rect(this.x, this.y, this.width, this.height);
+    ellipse(cx - 6 + f * 4, this.y + 10, 4, 5);
+    ellipse(cx + 6 + f * 4, this.y + 10, 4, 5);
+
+    // snout
+    fill(95, 160, 45);
+    ellipse(cx + f * 9, this.y + 17, 11, 7);
+
+    pop();
   }
 
   restartCharacter() {
     this.x = 100;
     this.y = 350;
     this.velocityY = -10;
+    this.facing = 1;
   }
   checkCollision(platformmanager) {
     // Check all platforms
     for (let platform of platformmanager.platforms) {
       if (
+        !platform.Broken &&
         this.velocityY > 0 &&
         this.y + this.height >= platform.y &&
         this.y + this.height <= platform.y + platform.h + this.velocityY &&
