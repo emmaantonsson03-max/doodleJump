@@ -24,49 +24,49 @@ function setup() {
   platformManager.setup();
 }
 
-function draw() {
-  background(190,230,255);
+function drawCloud(x, y) {
+  noStroke();
+  fill(255);
 
-  // draw the clouds
-  drawCloud(40,100);
-  drawCloud(200,180);
-  drawCloud(100,320);
+  ellipse(x, y, 40, 30);
+  ellipse(x + 20, y - 10, 40, 40);
+  ellipse(x + 40, y, 40, 30);
+  ellipse(x + 20, y + 5, 50, 25);
+}
+// Game Over screen
+if (gameOver == true) {
+  textSize(18);
+  text("Your score: " + score, width / 2, height / 2 + 65);
 
-if(gameStarted == false){
+  text("Highscore: " + highScore, width / 2, height / 2 + 90);
   fill(0);
+  textSize(30);
   textAlign(CENTER);
+  text("GAME OVER", width / 2, height / 2);
 
-  textSize(35);
-  text("DOODLE JUMP", width / 2, height / 2 -50);
-
-  textSize(16);
-  text("Press SPACE to start", width / 2, height / 2 + 20);
+  textSize(15);
+  text("Press SPACE to restart", width / 2, height / 2 + 35);
 
   return;
 }
 
-function drawCloud(x,y){
-  noStroke();
-  fill(255);
+function draw() {
+  background(190, 230, 255);
 
-  ellipse(x,y,40,30);
-  ellipse(x + 20, y -10, 40, 40);
-  ellipse(x + 40, y, 40, 30);
-  ellipse(x + 20, y + 5, 50, 25);
-}
-  // Game Over screen
-  if (gameOver == true) {
-    textSize(18);
-    text("Your score: " + score, width / 2, height / 2 + 65);
+  // draw the clouds
+  drawCloud(40, 100);
+  drawCloud(200, 180);
+  drawCloud(100, 320);
 
-    text("Highscore: " + highScore, width / 2, height / 2 + 90);
+  if (gameStarted == false) {
     fill(0);
-    textSize(30);
     textAlign(CENTER);
-    text("GAME OVER", width / 2, height / 2);
 
-    textSize(15);
-    text("Press SPACE to restart", width / 2, height / 2 + 35);
+    textSize(35);
+    text("DOODLE JUMP", width / 2, height / 2 - 50);
+
+    textSize(16);
+    text("Press SPACE to start", width / 2, height / 2 + 20);
 
     return;
   }
@@ -81,7 +81,7 @@ function drawCloud(x,y){
     character.y = 200;
     cameraY += difference;
 
-    platformManager.movePlatforms(difference);  
+    platformManager.movePlatforms(difference);
 
     // Update score
     score = Math.floor(cameraY);
@@ -123,16 +123,15 @@ function restartGame() {
 }
 
 function keyPressed() {
+  // Start game
+  if (gameStarted == false && key == " ") {
+    gameStarted = true;
+  }
 
-    // Start game
-    if (gameStarted == false && key == " ") {
-        gameStarted = true;
-    }
-
-    // Restart game
-    else if (gameOver == true && key == " ") {
-        restartGame();
-    }
+  // Restart game
+  else if (gameOver == true && key == " ") {
+    restartGame();
+  }
 }
 window.setup = setup;
 window.draw = draw;
