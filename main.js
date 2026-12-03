@@ -52,8 +52,6 @@ function drawGameOverScreen() {
 
   textSize(15);
   text("Press SPACE to restart", width / 2, height / 2 + 35);
-
-  return;
 }
 
 function draw() {

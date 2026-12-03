@@ -93,7 +93,7 @@ export default class Character {
         //add if statment here.
         if (platform.type === "breaking") {
           platform.Broken = true;
-          this.velocityY = -12; //maybe-13?
+          this.velocityY = -12;
         } else {
           this.velocityY = -10;
         }
