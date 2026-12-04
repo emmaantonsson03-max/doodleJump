@@ -56,7 +56,7 @@ function drawGameOverScreen() {
 
 function draw() {
   background(190, 230, 255);
-
+ 
   // draw the clouds
   drawCloud(40, 100);
   drawCloud(200, 180);
@@ -104,7 +104,7 @@ function draw() {
   text("Score: " + score, 10, 25);
   text("Highscore: " + highScore, 10, 45);
 
-  // Check if character falls off screen
+  // Check if character falls off screen  
   if (character.y > height) {
     gameOver = true;
   }

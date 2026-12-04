@@ -20,6 +20,7 @@ export default class Platforms {
       platform.speed = 1;
       // sets the breaking platform height to 7 (make it thiner)
     }
+    // sets so that breaking latforms are thiner
     if (platform.type === "breaking") {
       platform.h = 7;
     }
@@ -64,11 +65,6 @@ export default class Platforms {
     let y = platform.y;
     let w = platform.w;
     let h = platform.h;
-
-    // broken platforms shake while they fall
-    if (platform.broken) {
-      x += random(-2, 2);
-    }
 
     if (platform.type === "normal") {
       // dirt with a grass top

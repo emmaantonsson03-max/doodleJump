@@ -9,7 +9,7 @@ export default class Character {
     this.speed = 15;
     this.velocityY = -10;
     this.gravity = 0.4;
-    // 1 = looking right, -1 = looking left
+    // 1 = looking right, -1 = looking left, player always starts looking right
     this.facing = 1;
   }
 
