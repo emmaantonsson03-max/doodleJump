@@ -28,14 +28,14 @@ export default class Platforms {
     return platform;
   }
 
-  //creates the first five evenly spaced platforms and pushes then im the aray for the start of the game.
+  //creates the first six evenly spaced platforms and pushes then in the aray for the start of the game.
   setup() {
     for (let i = 0; i < 6; i++) {
       this.platforms.push(this.makePlatform(i * 80));
     }
   }
 
-  //this resets the platforms for next game with the help of main.js
+  //this resets the platforms for next game with the help of main.js and calls for six new platforms to be made.
   reset() {
     this.platforms = [];
     this.setup();
@@ -57,7 +57,6 @@ export default class Platforms {
 
   //this draws the platforms with given dimentions.
   DrawPlatform(platform) {
-    //rect(platform.x, platform.y, platform.w, platform.h);
     push();
     noStroke();
 
@@ -94,13 +93,13 @@ export default class Platforms {
     pop();
   }
 
-  //filters out and removed platforms with to low Y value.
+  //filters out and removed pplatforms with y < 500, creates new aray, replacing the old one.
   RemoveFallenPlatform() {
     this.platforms = this.platforms.filter(function (platform) {
       return platform.y < height;
     });
   }
-  //creates new platforms when < 6 and pushes in aray, make sure its in jumping distance also.
+  //creates new platforms when < 6, finds smales y platform and creates a new one 80 pixels above it.
   SpawnNewPlatform() {
     while (this.platforms.length < 6) {
       let highestY = Math.min(...this.platforms.map((platform) => platform.y));
@@ -111,11 +110,16 @@ export default class Platforms {
   }
 
   //draws and updates everything acording to code above.
-  draw() {
+  update() {
     this.RemoveFallenPlatform();
     this.SpawnNewPlatform();
     for (let platform of this.platforms) {
       this.UpdatePlatform(platform);
+    }
+  }
+
+  draw() {
+    for (let platform of this.platforms) {
       this.DrawPlatform(platform);
     }
   }
