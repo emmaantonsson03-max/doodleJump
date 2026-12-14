@@ -14,7 +14,7 @@ export default class Character {
   }
 
   moveCharacter() {
-    // Gravity
+    // Gravity, falling down
     this.velocityY = this.velocityY + this.gravity;
     this.y = this.y + this.velocityY;
 
@@ -72,7 +72,7 @@ export default class Character {
   }
 
   restartCharacter() {
-    this.x = 100;
+    this.x = 135;
     this.y = 350;
     this.velocityY = -10;
     this.facing = 1;

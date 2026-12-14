@@ -18,7 +18,6 @@ export default class Platforms {
     // sets the moving platform speed to 1
     if (platform.type === "moving") {
       platform.speed = 1;
-      // sets the breaking platform height to 7 (make it thiner)
     }
     // sets so that breaking latforms are thiner
     if (platform.type === "breaking") {
